@@ -143,7 +143,7 @@ def piece(draw, cx, cy, r, fill):
 
 
 def path_points(d, ox, oy, s, n=10):
-    """Points along an SVG path made of M, C, L and Z commands (enough for T-Rexy's head and the flame)."""
+    """Points along an SVG path made of M, C, L and Z commands (enough for the flame)."""
     toks = re.findall(r"[MCLZ]|-?\d*\.?\d+", d)
     pts, cur, i = [], (0.0, 0.0), 0
     def num():
@@ -166,7 +166,6 @@ def path_points(d, ox, oy, s, n=10):
     return [(ox + x * s, oy + y * s) for x, y in pts]
 
 
-TREXY_HEAD = "M-6 -58 C-8 -80 12 -91 30 -85 C46 -80 53 -71 51 -60 C50 -50 41 -46 25 -46 C9 -46 -4 -46 -6 -58 Z"
 FLAME = "M0 0 C-11 0 -15 -10 -10 -19 C-6 -26 -1 -29 0 -40 C5 -31 15 -24 13 -12 C12 -4 7 0 0 0 Z"  # flamePath in assets/fx/defs.svg
 
 
@@ -175,27 +174,6 @@ def flame(draw, cx, cy, height, outer=EMBER, mid=EMBER_GOLD):
     s = height / 40
     draw.polygon(path_points(FLAME, cx, cy + height / 2, s), fill=outer)
     draw.polygon(path_points(FLAME, cx, cy + height / 2, s * .6), fill=mid)
-
-
-def trexy_head(draw, cx, cy, size):
-    """T-Rexy's head from assets/characters/trexy.js: green, big eye, two tiny teeth. size = head width in pixels."""
-    s = size / 58
-    ox, oy = cx - 22.5 * s, cy + 68 * s
-    line, body = "#12452c", "#5ee35b"
-    pts = path_points(TREXY_HEAD, ox, oy, s)
-    draw.polygon(pts, fill=body, outline=line, width=max(2, int(2.8 * s)))
-    P = lambda x, y: (ox + x * s, oy + y * s)
-    ex, ey = P(20, -70)
-    draw.ellipse([ex - 8.5 * s, ey - 9.5 * s, ex + 8.5 * s, ey + 9.5 * s], fill=line)
-    draw.ellipse([ex - 7 * s, ey - 8 * s, ex + 7 * s, ey + 8 * s], fill="#ffffff")
-    px, py = P(22, -69)
-    draw.ellipse([px - 5 * s, py - 5 * s, px + 5 * s, py + 5 * s], fill="#1b1030")
-    draw.ellipse([px + .5 * s, py - 4.5 * s, px + 3.6 * s, py - 1.4 * s], fill="#ffffff")
-    cx2, cy2 = P(33, -61)
-    draw.ellipse([cx2 - 4.6 * s, cy2 - 3 * s, cx2 + 4.6 * s, cy2 + 3 * s], fill="#ff8fb1")
-    draw.line([P(27, -55), P(38, -51.5), P(49, -57)], fill=line, width=max(2, int(2.6 * s)), joint="curve")
-    for tx in (33, 40):
-        draw.polygon([P(tx, -53.5), P(tx + 2.2, -49.9), P(tx + 4.4, -53.8)], fill="#ffffff")
 
 
 # ---------- The hero, drawn by headless Chromium from the game's own art files ----------
@@ -223,14 +201,27 @@ def hero_markup(hero):
             "#hero")
 
 
+def trexy_head():
+    """T-Rexy's smiling head alone, for the badge in the code, taken from assets/characters/trexy.js so it always matches him."""
+    html, sel = hero_markup({"who": "trexy", "face": "smile"})
+    only_head = ("<script>{const s=document.querySelector('#hero svg'),h=s.querySelector('[data-part=head]');s.replaceChildren(h);"
+                 "const b=h.getBBox();s.setAttribute('viewBox',[b.x-3,b.y-3,b.width+6,b.height+6].join(' '));"
+                 "s.setAttribute('height',Math.round(1600*(b.height+6)/(b.width+6)))}</script>")
+    return render(html + only_head, sel)
+
+
 def render_hero(hero):
     """The hero as a transparent picture, trimmed to its edges."""
+    return render(*hero_markup(hero))
+
+
+def render(html, sel):
+    """One element of a page as a transparent picture, trimmed to its edges."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         sys.exit("qr.py draws the hero with Playwright: pip install --break-system-packages playwright, "
                  "then python3 -m playwright install chromium")
-    html, sel = hero_markup(hero)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1700, "height": 2300})
@@ -321,7 +312,10 @@ def qr_tile(url, size, C, badge):
     br = (logo / 2) * cell * 0.92
     d.ellipse([cx - br, cy - br, cx + br, cy + br], fill=C["void"], outline=C["gold"] if badge == "star" else C["glow"], width=max(2, int(cell * 0.35)))
     if badge == "trexy":
-        trexy_head(d, cx, cy, br * 1.25)
+        head = trexy_head()
+        hw = round(br * 1.4)
+        head = head.resize((hw, round(hw * head.height / head.width)), Image.LANCZOS)
+        tile.paste(head, (round(cx - head.width / 2), round(cy - head.height / 2)), head)
     elif badge == "flame":
         flame(d, cx, cy - br * .05, br * 1.3, C["glow"], C["gold"])
     else:
