@@ -1,7 +1,7 @@
 /**
  * @file site/page.js
- * @about Fills in the Game Library page from catalog.json: games and their versions, the flow map, the live robot, T-Rexy (with every face and look, outfits included), Nova, rocket, and ship previews, the song player, and the file browser that can show any file's source.
- * @requires kit/util.js, kit/audio.js, kit/music.js, kit/groove.js, assets/icons/icons.js, assets/characters/puppy.js, assets/rocket/rocket.js, assets/characters/trexy.js, assets/characters/nova.js, assets/ship/glitch-ship.js
+ * @about Fills in the Game Library page from catalog.json: games and their versions, the flow map, the live robot, T-Rexy (with every face and look, outfits included), Nova, Fluffosaurus, rocket, and ship previews, the song player, and the file browser that can show any file's source.
+ * @requires kit/util.js, kit/audio.js, kit/music.js, kit/groove.js, assets/icons/icons.js, assets/characters/puppy.js, assets/rocket/rocket.js, assets/characters/trexy.js, assets/characters/nova.js, assets/characters/fluffosaurus.js, assets/ship/glitch-ship.js
  */
 const { $, esc } = Kit.util;
 const CAT = JSON.parse($("#catalog").textContent);
@@ -88,6 +88,16 @@ const drawTrexy = () => { const el = $("#galleryTrexy"); el.setAttribute("viewBo
 $("#trexyFaces").addEventListener("click", e => { const b = e.target.closest("[data-tface]"); if (!b) return; $("#trexyFaces").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); trexyLook.face = b.dataset.tface; drawTrexy(); });
 $("#trexyLooks").addEventListener("change", e => { const s = e.target.closest("select"); if (!s) return; trexyLook[s.dataset.look] = s.value; drawTrexy(); });
 drawTrexy();
+// Fluffosaurus: every face, pose, look, and thing he holds.
+const FL = Kit.art.fluffosaurus, fluffLook = { face: "", pose: "", acc: "", back: "", skin: "", outfit: "", hold: "" };
+const plainNames = list => Object.fromEntries(list.map(k => [k, k[0].toUpperCase() + k.slice(1)]));
+const fluffField = (key, label, names, none) => lookField(key, label, names).replace(">None<", `>${none}<`);
+$("#fluffLooks").innerHTML = fluffField("face", "Face", plainNames(FL.FACES.slice(1)), "Smile") + fluffField("pose", "Pose", { run1: "Run 1", run2: "Run 2", hop: "Hop", sit: "Sit", kick: "Flying kick" }, "Stand")
+  + lookField("acc", "Hat", FL.LOOKS.head) + lookField("back", "Back", FL.LOOKS.back) + fluffField("skin", "Color", FL.LOOKS.skin, "White") + lookField("outfit", "Outfit", FL.LOOKS.outfit)
+  + lookField("hold", "Holding", { chocolate: "Stolen chocolate", nunchucks: "Carrot nunchucks" });
+const drawFluff = () => { $("#galleryFluff").innerHTML = FL.g(fluffLook); };
+$("#fluffLooks").addEventListener("change", e => { const s = e.target.closest("select"); if (!s) return; fluffLook[s.dataset.look] = s.value; drawFluff(); });
+drawFluff();
 const drawNova = () => { $("#galleryNova").innerHTML = $("#shadowBox").checked ? NV.shadow("#000") : NV.g({ face: "happy" }); };
 $("#shadowBox").addEventListener("change", drawNova);
 drawNova();

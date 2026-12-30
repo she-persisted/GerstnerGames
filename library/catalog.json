@@ -24,6 +24,18 @@
    "notes": ""
   },
   {
+   "path": "assets/characters/fluffosaurus.js",
+   "layer": "Assets",
+   "bytes": 24725,
+   "usedBy": [
+    "Child I's Game Library"
+   ],
+   "about": "Fluffosaurus, a ridiculous, extremely fluffy white bunny who looks adorable and is secretly a tiny wrecking ball. He can't stand houseplants, is strongly opposed to jazz, and steals chocolate every chance he gets. His violence is pure cartoon chaos (flying kicks, carrot nunchucks, flowerpots going flying), never gory. Draft 1: not in a game yet. He has T-Rexy's big shiny eyes and the same ten faces, plus two of his own: innocent (who, me?) and rampage. His long ears move with his mood. Poses for standing, running, hopping, sitting, and a flying kick. Looks: hats (anti-jazz earmuffs, viking helmet, flowerpot, carrot crown, innocent bow, pirate patch), things on his back (chocolate sack, carrot rocket), colors, and whole outfits (karate master, chocolate thief, undercover gardener). Also draws his three triggers: a houseplant, a saxophone, and a chocolate bar.",
+   "provides": "Kit.art.fluffosaurus { COLORS, LOOKS, OUTFITS, FACES, POSES, g(options), svg(options, size), url(options, size), isTall(options), hatOf(options), view(options), headBox(options), headView(options, aspect), pilot(options), thing(name) }",
+   "requires": "assets/style/ink.js",
+   "notes": "options = { pose: stand | run1 | run2 | hop | sit | kick,\n            face: smile | happy | excited | determined | blink | worried | surprised | think | dizzy | sleepy | innocent | rampage,\n            acc: none | a hat from LOOKS.head, back: none | a back item from LOOKS.back, skin: a color from LOOKS.skin,\n            outfit: an outfit from LOOKS.outfit, outfitHat: false to leave off its head piece, hold: none | chocolate | nunchucks,\n            props: false to leave off what he holds, flip: true to face left }\nThe options work like T-Rexy's (assets/characters/trexy.js), so a game can swap one for the other.\nDrawing space: facing right, feet at y = 0, his head about T-Rexy's height, with ears up to y = -124. isTall() is always true, so\nhis picture is 130 units tall. thing(name) draws houseplant | saxophone | chocolate, standing on y = 0, centered on x = 0."
+  },
+  {
    "path": "assets/characters/kepler.svg",
    "layer": "Assets",
    "bytes": 1231,
@@ -1372,7 +1384,7 @@
   {
    "path": "site/page.css",
    "layer": "Library page",
-   "bytes": 10935,
+   "bytes": 10947,
    "usedBy": [
     "Child I's Game Library"
    ],
@@ -1384,7 +1396,7 @@
   {
    "path": "site/page.html",
    "layer": "Library page",
-   "bytes": 6721,
+   "bytes": 7064,
    "usedBy": [
     "Child I's Game Library"
    ],
@@ -1396,19 +1408,19 @@
   {
    "path": "site/page.js",
    "layer": "Library page",
-   "bytes": 12818,
+   "bytes": 14008,
    "usedBy": [
     "Child I's Game Library"
    ],
-   "about": "Fills in the Game Library page from catalog.json: games and their versions, the flow map, the live robot, T-Rexy (with every face and look, outfits included), Nova, rocket, and ship previews, the song player, and the file browser that can show any file's source.",
+   "about": "Fills in the Game Library page from catalog.json: games and their versions, the flow map, the live robot, T-Rexy (with every face and look, outfits included), Nova, Fluffosaurus, rocket, and ship previews, the song player, and the file browser that can show any file's source.",
    "provides": "",
-   "requires": "kit/util.js, kit/audio.js, kit/music.js, kit/groove.js, assets/icons/icons.js, assets/characters/puppy.js, assets/rocket/rocket.js, assets/characters/trexy.js, assets/characters/nova.js, assets/ship/glitch-ship.js",
+   "requires": "kit/util.js, kit/audio.js, kit/music.js, kit/groove.js, assets/icons/icons.js, assets/characters/puppy.js, assets/rocket/rocket.js, assets/characters/trexy.js, assets/characters/nova.js, assets/characters/fluffosaurus.js, assets/ship/glitch-ship.js",
    "notes": ""
   },
   {
    "path": "site/site.json",
    "layer": "Library page",
-   "bytes": 1470,
+   "bytes": 1511,
    "usedBy": [
     "Child I's Game Library"
    ],
