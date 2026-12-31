@@ -73,7 +73,7 @@ Line kinds used today: `hello`, `intro:<game type id>`, `whichOne`, `find`, `pra
 - Sounds: 5.
 - Game types: Listen Game (`listen-tap`, plays alone), Magic Word Game (`say-it`, grown-up judges what they heard).
 - Packs: `fb-initial` (10 F/B pairs); `r-w-initial`, `l-w-initial`, `l-y-initial` (10 pairs each, the Gliding sheet, October 15 2026); `kid-jokes` (9 jokes).
-- Games: Biscuit's Magic Words (still plays `fb-initial`; it moves to the Gliding packs once their clips exist).
+- Games: Biscuit's Magic Words. The page in `toybox/` still plays `fb-initial` only. The live game is a separate copy in `live/magic-words/`, which has played the Gliding packs since December 31, 2026 with the browser voice (see `child-l/README.md`).
 
 ## Procedures
 
