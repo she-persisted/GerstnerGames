@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Biscuit's Magic Words</title>
+<meta name="claude:search" content="A speech and phonics game for young children, hosted by Biscuit, a drawn wizard puppy. Four games practice word pairs that differ by their first sound (F and B, R and W, L and W, L and Y): tap the picture you hear, sort treats into bowls by first sound, say the word for a grown-up, and read short words by tapping letters. Night sky look, candy jar reward, jokes. Also known as minimal pairs practice.">
+<!-- A Toybox game. This page holds only its config; everything else lives in
+     the Toybox library files under lib/ (copied from the Biscuit's Toybox artifact,
+     then extended here. 1.1: drawn Biscuit, Treat Sort, Read It, and the good parts
+     of Windy or Bouncy. 1.4: the October 2026 Gliding sheet, R/W, L/W and L/Y). -->
+<link rel="stylesheet" href="lib/theme.css">
+<script src="lib/engine.js"></script>
+<script src="lib/assets/characters.js"></script>
+<script src="lib/assets/pictures.js"></script>
+<script src="lib/assets/sticker-art.js"></script>
+<script src="lib/assets/sounds.js"></script>
+<script src="lib/assets/phonics.js"></script>
+<script src="lib/packs/fb-initial.js"></script>
+<script src="lib/packs/r-w-initial.js"></script>
+<script src="lib/packs/l-w-initial.js"></script>
+<script src="lib/packs/l-y-initial.js"></script>
+<script src="lib/packs/kid-jokes.js"></script>
+<script src="lib/mechanics/listen-tap.js"></script>
+<script src="lib/mechanics/treat-sort.js"></script>
+<script src="lib/mechanics/say-it.js"></script>
+<script src="lib/mechanics/read-it.js"></script>
+<script src="lib/shell.js"></script>
+<script>
+Toybox.launch({
+  id: 'magic-words',
+  title: "Biscuit's Magic Words",
+  child: 'friend',
+  host: 'biscuit',
+  welcome: 'Hi friend! Biscuit the wizard pup needs help with his magic words. Tap Biscuit to say hi.',
+  mechanics: ['listen-tap', 'treat-sort', 'say-it', 'read-it'],
+  packs: ['fb-initial', 'r-w-initial', 'l-w-initial', 'l-y-initial', 'fb-bonus', 'fb-read', 'gliding-read'],
+  jokes: 'kid-jokes',
+  goal: 10,
+  toybox: '1.4.0',
+  legacy: { total: 'bmw-total', enabled: 'bmw-pairs' }
+});
+</script>
+
+</body></html>

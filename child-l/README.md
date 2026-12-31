@@ -17,7 +17,18 @@ All code for Child L's games lives here and is changed here. The claude.ai artif
 | `toybox/lib/` | The library: theme, engine, characters, pictures, sounds, word packs, game types, shell |
 | `docs/toybox-library.md` | How the library works: layers, contracts, procedures, versioning, roadmap. Read before changing code. |
 | `deploy.json` | Which claude.ai artifact each page deploys to |
+| `live/magic-words/` | Copy of the Magic Words game that is live on claude.ai. See the note below. |
 | `tools/playtest.py` | Headless-Chromium play-test of every page. Must pass before a commit or deploy. |
+
+## Read this before deploying Magic Words
+
+The Magic Words game Child L plays on claude.ai is **not** `toybox/magic-words.html`. It grew separately on October 11, 2026: it has two more game types (Treat Sort and Read It), the drawn cream Biscuit, phrases, mix-up lines and a daily summary. `toybox/` has things the live game doesn't: the golden retriever Biscuit and the recorded voice clips.
+
+`live/magic-words/` is a copy of what is live (version 1.4.0, December 31, 2026), which added the Gliding sheet (R/W, L/W, L/Y). It differs from the live page only where the child's name was replaced, per the privacy rule. Put the name back in the page config when deploying from it.
+
+Until the two are merged, don't deploy `toybox/magic-words.html` over the live game. That would remove Treat Sort and Read It.
+
+Test the live copy with `child-l/tools/play-live.js`. It plays every game type in a simulated page (jsdom), so it does not check layout or sound.
 
 ## Play from a download
 
